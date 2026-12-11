@@ -196,11 +196,12 @@ if (canvas) {
 
 const motionDot = document.querySelector('[data-motion-dot]');
 const motionLabel = document.querySelector('[data-motion-label]');
+const siteHeader = document.querySelector('[data-header]');
 const motionSections = [
   { element: document.querySelector('.hero'), label: 'OPENING SIGNAL' },
   { element: document.querySelector('.systems-intro'), label: 'SELECTED SYSTEMS' },
-  { element: document.querySelector('.gundex-case'), label: 'GUNDEX / LIVE' },
-  { element: document.querySelector('.cleanstream-case'), label: 'CLEAN STREAM / BUILD' },
+  { element: document.querySelector('.gundex-case'), label: 'GUNDEX / LIVE', headerTheme: 'gx' },
+  { element: document.querySelector('.cleanstream-case'), label: 'CLEAN STREAM / BUILD', headerTheme: 'cs' },
   { element: document.querySelector('.experiments'), label: 'ENGINEERING EXPERIMENTS' },
   { element: document.querySelector('.operator-log'), label: 'OPERATOR LOG' },
   { element: document.querySelector('.engineering-method'), label: 'ENGINEERING METHOD' },
@@ -236,11 +237,14 @@ function updateScrollMotion() {
   const pageProgress = documentRange > 0 ? clamp(window.scrollY / documentRange, 0, 1) : 0;
   if (motionDot) motionDot.style.top = `${pageProgress * 100}%`;
 
+  const headerEdge = siteHeader.getBoundingClientRect().bottom;
+  let headerTheme;
   const viewportCenter = window.innerHeight * .5;
   let activeSection = null;
   let activeDistance = Number.POSITIVE_INFINITY;
   motionSections.forEach((item) => {
     const rect = item.element.getBoundingClientRect();
+    if (rect.top <= headerEdge && rect.bottom > headerEdge) headerTheme = item.headerTheme;
     if (rect.top <= viewportCenter && rect.bottom > viewportCenter) {
       activeSection = item;
       activeDistance = 0;
@@ -253,6 +257,8 @@ function updateScrollMotion() {
       activeSection = item;
     }
   });
+  siteHeader.classList.toggle('gx', headerTheme === 'gx');
+  siteHeader.classList.toggle('cs', headerTheme === 'cs');
   if (motionLabel && activeSection) motionLabel.textContent = activeSection.label;
 
   if (stage && stageStory && storySteps.length) {
@@ -321,4 +327,5 @@ function requestScrollMotion() {
 
 window.addEventListener('scroll', requestScrollMotion, { passive: true });
 window.addEventListener('resize', requestScrollMotion);
+window.addEventListener('pageshow', requestScrollMotion);
 updateScrollMotion();

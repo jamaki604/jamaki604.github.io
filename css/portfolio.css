@@ -34,6 +34,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 5px; }
 .shell { width: var(--shell); margin-inline: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-reduced) .site-header { transition: background-color 180ms ease-out, border-color 180ms ease-out; }
+}
 .motion-rail { position: fixed; z-index: 80; left: 13px; top: 50%; display: flex; align-items: center; gap: 11px; color: #74847e; transform: translateY(-50%); pointer-events: none; }
 .motion-rail-track { position: relative; width: 1px; height: min(44vh,380px); display: block; background: rgba(67,199,255,.22); }
 .motion-rail-track::before, .motion-rail-track::after { content: ""; position: absolute; left: -3px; width: 7px; height: 1px; background: var(--blue); }
