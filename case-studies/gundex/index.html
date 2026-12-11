@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GUNDEX engineering case study — Jacob King</title>
+  <meta name="description" content="Two real prints of Gundam GP01Fb show how Jacob King built GUNDEX’s scanner, catalog imports, deck shopping lists, and offline collection browsing.">
+  <link rel="canonical" href="https://jamaki604.github.io/case-studies/gundex/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GUNDEX — From a physical card to an exact print">
+  <meta property="og:description" content="Follow a card from camera to catalog to deck, then see how Jacob runs GUNDEX with its collector community.">
+  <meta property="og:url" content="https://jamaki604.github.io/case-studies/gundex/">
+  <meta property="og:image" content="https://jamaki604.github.io/assets/gundex/detail.webp">
+  <meta property="og:image:alt" content="GUNDEX card detail screen showing Gundam artwork and collection controls">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#091b36">
+  <link rel="stylesheet" href="../../css/case-studies.css">
+  <script src="../../js/case-studies.js" defer></script>
+</head>
+<body class="gx">
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="signature" href="../../"><b>JK</b><span>Jacob King</span></a>
+    <nav aria-label="Case studies"><a href="./" aria-current="page">GUNDEX</a><a href="../clean-stream/">Clean Stream</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="cover">
+      <div class="wrap cover-grid">
+        <div class="cover-copy">
+          <p class="eyebrow"><span class="mark"></span>GUNDEX <span class="slash">/</span> Engineering case study</p>
+          <h1>One card.<br><em>Which print?</em></h1>
+          <p class="standfirst">Both of these cards are Gundam GP01Fb. Either one fills the same slot in a deck, but a collector chasing the alternate artwork wants one specific print. I built GUNDEX to handle both uses across mobile and web.</p>
+          <p class="credit"><strong>Jacob King</strong> <span>Founder &amp; lead software engineer</span></p>
+          <a class="jump" href="#scanner">Inside the scanner <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="print-pair">
+          <div class="pair-grid">
+            <a href="https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=GD06-001"><img src="../../assets/gundex/GD06-001.webp" width="600" height="838" alt="Gundam GP01Fb firing its rifle in space, standard LR artwork"><span>Standard print <b>LR ↗</b></span></a>
+            <a href="https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=GD06-001_p1"><img src="../../assets/gundex/GD06-001_p1.webp" width="600" height="838" alt="Gundam GP01Fb with its pilot behind it, alternate LR+ artwork"><span>Alternate print <b>LR+ ↗</b></span></a>
+          </div>
+          <figcaption><strong>GD06-001</strong><span>Stardust Trails · Official card images</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="metric-band" aria-label="GUNDEX outcomes">
+      <dl class="wrap metrics">
+        <div><dt>Registered accounts</dt><dd>4,500+</dd><small>75 countries and regions · first year of public launch</small></div>
+        <div><dt>Affiliate-attributed merchant sales</dt><dd>$51,900+</dd><small>229 reported days through December 6, 2026 · Impact</small></div>
+        <div><dt>Available on</dt><dd>iOS, Android &amp; web</dd><small>Mobile scanner · cross-platform collections</small></div>
+      </dl>
+    </section>
+    <div class="wrap article-grid">
+      <aside class="contents">
+        <nav aria-label="In this study">
+          <div class="contents-head">
+            <p>In this study</p>
+            <button type="button" class="contents-toggle" aria-controls="study-links" aria-expanded="false" hidden><span>Sections</span><i aria-hidden="true"></i></button>
+          </div>
+          <div class="contents-links" id="study-links">
+            <a href="#scanner">Scanning a print</a>
+            <a href="#catalog">Checking the catalog</a>
+            <a href="#deck">Counting missing copies</a>
+            <a href="#offline">Browsing offline</a>
+            <a href="#community">Listening to collectors</a>
+            <a href="#operations">Running GUNDEX</a>
+          </div>
+        </nav>
+      </aside>
+      <article class="story">
+        <section id="scanner">
+          <p class="section-label">Mobile scanner</p><h2>When should the scanner ask?</h2>
+          <p>Look at the bottom of either card and you’ll see “Kou Uraki.” That’s the pilot. The title the scanner needs is “Gundam GP01Fb,” and even a perfect read of that title and the number GD06-001 fits both prints.</p>
+          <p>I built the scanner to use several clues. It checks the identifier against the title when the text read is uncertain, then uses set, rarity, and artwork evidence to narrow the prints. An ambiguous result goes to review so the collector can choose what lands in their binder. My tests cover noisy identifiers, pilot names mistaken for titles, and plausible artwork matches with too little evidence to pick a print.</p>
+        </section>
+        <section id="catalog">
+          <p class="section-label" id="collections">Catalog imports</p><h2>How do I know a set is complete?</h2>
+          <p>Imagine importing the standard GP01Fb twice and skipping the alternate. The row count still looks right. A collector could scan the alternate perfectly and GUNDEX would have nothing to match it to.</p>
+          <p>My importer builds a list of the prints the official set page advertises. It checks their identifiers against the detail records and artwork, and stops an import when entries are missing, duplicated, or conflict with another set. I wrote a test specifically for the case where the counts match but a variant is wrong.</p>
+          <p>Once those checks pass, the prints can enter the shared PostgreSQL catalog. Ownership and private notes are separate records with per-user access. That lets everyone look up the same two prints and still keep their own quantities.</p>
+        </section>
+        <section id="deck">
+          <p class="section-label">Deck building</p><h2>Which copies does a player still need?</h2>
+          <p>Suppose my deck calls for three alternate-art GP01Fbs. I own one standard and one alternate. Before GUNDEX builds a shopping list, it needs to know whether I want to play the deck or reproduce that exact artwork.</p>
+          <div class="deck-example">
+            <div class="deck-holdings"><img src="../../assets/gundex/GD06-001.webp" alt="" width="45" height="63" loading="lazy"><img src="../../assets/gundex/GD06-001_p1.webp" alt="" width="45" height="63" loading="lazy"><span><b>In my collection</b>1 standard + 1 alternate</span></div>
+            <fieldset class="deck-mode" data-deck-demo hidden>
+              <legend>What counts toward this deck?</legend>
+              <div class="state-buttons"><label><input type="radio" name="deck-mode" value="number" checked><span>Any GD06-001</span></label><label><input type="radio" name="deck-mode" value="print"><span>Alternate art only</span></label></div>
+              <p class="deck-result" aria-live="polite"><strong data-deck-count>1 copy missing</strong><span data-deck-math>3 needed − 2 owned across both prints.</span></p>
+            </fieldset>
+            <noscript><p>By card number, one copy is missing. By exact alternate print, two are missing.</p></noscript>
+          </div>
+          <p>For a playable deck, I group quantities by card number. For an exact-print list, I count by each print’s unique ID. The same inventory produces two different, correct answers. GUNDEX sends only the remaining quantities to TCGplayer’s Mass Entry list.</p>
+          <div class="deck-walk" id="app-views">
+            <h3>From deck list to TCGplayer</h3>
+            <p>In this iOS test deck, one copy of 0 Gundam belongs in the main deck and another in the sideboard. Follow the same print, GD03-063, from deck planning to the marketplace.</p>
+            <div class="walk-layout">
+              <fieldset class="walk-select" hidden>
+                <legend>Inspect a step</legend>
+                <label><input type="radio" name="deck-screen" value="deck-plan" checked><span>Inspect the deck</span></label>
+                <label><input type="radio" name="deck-screen" value="deck-list"><span>Review missing cards</span></label>
+                <label><input type="radio" name="deck-screen" value="deck-handoff"><span>See the marketplace handoff</span></label>
+              </fieldset>
+              <div class="walk-shots" aria-live="polite">
+                <figure id="deck-plan">
+                  <a href="../../assets/gundex/deck-plan.jpg" aria-label="Open the full-size GUNDEX deck screenshot"><img src="../../assets/gundex/deck-plan.jpg" width="368" height="800" loading="lazy" alt="GUNDEX deck showing one main-deck card, one sideboard card and two copies needed"></a>
+                  <figcaption><strong>One print in two deck slots</strong><span>The deck keeps the main deck and sideboard separate for play. Both draw on the same collection when GUNDEX checks what the player owns.</span></figcaption>
+                </figure>
+                <figure id="deck-list">
+                  <a href="../../assets/gundex/deck-missing.jpg" aria-label="Open the full-size GUNDEX Buy Missing Cards screenshot"><img src="../../assets/gundex/deck-missing.jpg" width="368" height="800" loading="lazy" alt="GUNDEX Buy Missing Cards sheet combining both deck slots into one line for two copies of GD03-063"></a>
+                  <figcaption><strong>Two slots become one shopping-list entry</strong><span>Buy Missing Cards combines demand for this print across both slots. This collection owns neither copy, so the list contains one line for two copies of GD03-063.</span></figcaption>
+                </figure>
+                <figure id="deck-handoff">
+                  <a href="../../assets/gundex/deck-market.jpg" aria-label="Open the full-size TCGplayer Mass Entry screenshot"><img src="../../assets/gundex/deck-market.jpg" width="368" height="800" loading="lazy" alt="TCGplayer Mass Entry in Safari with Gundam Card Game selected and two copies of 0 Gundam GD03-063 prefilled"></a>
+                  <figcaption><strong>The print survives the handoff</strong><span>Safari opens TCGplayer with the game, quantity, card name, set, and identifier already filled in. The player can review the matches before buying.</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="offline">
+          <p class="section-label">Offline use</p><h2>What can a collector do when they lose signal?</h2>
+          <p>At a card show, “Do I already own this?” is worth answering even when the connection drops. The mobile app keeps previously loaded collection data on the device so a collector can still look through it.</p>
+          <p>I chose read-only browsing during an outage. Edits wait until the app has reconnected and finished synchronizing. That avoids promising someone a saved change that their other device can’t see. I test the difference between an empty cache and a failed refresh so an unsuccessful request doesn’t make a populated binder look empty.</p>
+        </section>
+        <section id="community">
+          <p class="section-label">Collector community</p><h2>How I stay in touch with collectors.</h2>
+          <p>I run the GUNDEX Discord. I post release notes there, answer questions, and talk through feature requests. If someone can’t find a card, I can ask what they typed, which set they were looking at, and which print they expected to see. That conversation tells me where to start looking.</p>
+          <p>On social media I can show the steps on screen. I’ve made walkthroughs for sharing a deck, setting a price alert, and checking which prints are missing from a set. I enjoy that part of the job. Explaining a feature to someone with their binder open is a good way to find out whether the interface makes sense.</p>
+          <a class="inline-link" href="https://gundex.io/links">Find the GUNDEX community ↗</a>
+        </section>
+        <section id="operations">
+          <p class="section-label">Product operations</p><h2>What it takes to keep GUNDEX running.</h2>
+          <p>I maintain GUNDEX across iOS, Android, and the web. That includes getting mobile releases into both stores, managing subscriptions through RevenueCat, and keeping card prices readable in a collector’s chosen currency. I manage language settings and use Firebase for analytics and notifications.</p>
+          <p>GUNDEX reached 4,500+ registered accounts across 75 countries and regions within its first year of public launch. I also track what happens when a player takes a shopping list to a marketplace. Across 229 reported days through December 6, 2026, Impact attributed $51,902.52 in merchant sales to GUNDEX referrals.</p>
+          <a class="inline-link" href="https://gundex.io/">Explore GUNDEX ↗</a>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="closing"><div class="wrap"><a href="../../#systems">← Portfolio</a><a href="../clean-stream/">Next study <b>Clean Stream →</b></a></div></footer>
+</body>
+</html>

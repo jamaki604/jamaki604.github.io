@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Stream Laundry engineering case study — Jacob King</title>
+  <meta name="description" content="Jacob King led Clean Stream’s student team and is integrating Stripe, Nayax and Supabase for laundry rewards, remote machine starts and digital refund requests.">
+  <link rel="canonical" href="https://jamaki604.github.io/case-studies/clean-stream/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Clean Stream — Building a loyalty app for laundry day">
+  <meta property="og:description" content="A loyalty wallet for regulars and a way for operators to help when a paid wash never starts. How Jacob is connecting Stripe, Supabase, and Nayax.">
+  <meta property="og:url" content="https://jamaki604.github.io/case-studies/clean-stream/">
+  <meta property="og:image" content="https://jamaki604.github.io/assets/cleanstream/cleanstream-logo.webp">
+  <meta property="og:image:alt" content="Clean Stream Laundry Solutions logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#2073a9">
+  <link rel="stylesheet" href="../../css/case-studies.css">
+  <script src="../../js/case-studies.js" defer></script>
+</head>
+<body class="cs">
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="signature" href="../../"><b>JK</b><span>Jacob King</span></a>
+    <nav aria-label="Case studies"><a href="../gundex/">GUNDEX</a><a href="./" aria-current="page">Clean Stream</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="cover">
+      <div class="wrap cover-grid">
+        <div class="cover-copy">
+          <p class="eyebrow"><span class="mark"></span>Clean Stream <span class="slash">/</span> Engineering case study</p>
+          <h1>Why pay<br><em>with the app?</em></h1>
+          <p class="standfirst">Tapping a card at the washer is easy. A reloadable balance and a percentage back on purchases give regulars a reason to open Clean Stream. I’m also building it for the operator who gets the call when someone pays and the washer never starts.</p>
+          <p class="credit"><strong>Jacob King</strong> <span>Founder &amp; software engineer</span></p>
+          <a class="jump" href="#loyalty">Follow a returning customer <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="machine-figure" aria-labelledby="figure-caption">
+          <div class="wallet-art">
+            <div class="wallet-card"><img src="../../assets/cleanstream/cleanstream-logo.webp" alt="Clean Stream Laundry Solutions" width="88" height="70"><span>Loyalty wallet</span><b>My laundry balance</b></div>
+            <div class="wallet-receipt"><b>One laundry visit</b><span>Load wallet <i>Stripe</i></span><span>Scan machine <i>Nayax</i></span><span>Pay for cycle <i>Loyalty balance</i></span></div>
+          </div>
+          <figcaption id="figure-caption">Illustrated customer journey · Clean Stream Laundry Solutions</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="metric-band" aria-label="Clean Stream project scope">
+      <dl class="wrap metrics"><div><dt>Customer experience</dt><dd>Loyalty wallet</dd><small>Flutter · balance, checkout &amp; history</small></div><div><dt>Payments &amp; equipment</dt><dd>Stripe + Nayax</dd><small>In-app payment and machine communication</small></div><div><dt>Development status</dt><dd>In development</dd><small>Nine-month team phase complete · continuing independently</small></div></dl>
+    </section>
+    <div class="wrap article-grid">
+      <aside class="contents">
+        <nav aria-label="In this study">
+          <div class="contents-head">
+            <p>In this study</p>
+            <button type="button" class="contents-toggle" aria-controls="study-links" aria-expanded="false" hidden><span>Sections</span><i aria-hidden="true"></i></button>
+          </div>
+          <div class="contents-links" id="study-links">
+            <a href="#loyalty">A reason to return</a>
+            <a href="#wallet">Designing checkout</a>
+            <a href="#availability">Working with Nayax</a>
+            <a href="#payment">Payment and activation</a>
+            <a href="#operator">Helping a customer remotely</a>
+            <a href="#handoff">The team and my role</a>
+          </div>
+        </nav>
+      </aside>
+      <article class="story">
+        <section id="loyalty">
+          <p class="section-label">Product decision</p><h2>Give a regular customer a reason to come back.</h2>
+          <p>If someone is only washing one load, the reader on the machine already solves payment. I built the loyalty app around the person who comes back every week. They can load money once, see what’s left before the next wash, and look up a charge without keeping a paper receipt.</p>
+          <p>The incentive I designed for the program is a percentage back on purchases. A regular should get something tangible for choosing Clean Stream again. For the business, the goal is more repeat visits and purchases. The app is still in development, so repeat purchase rate is something I want to measure after launch.</p>
+        </section>
+        <section id="wallet">
+          <p class="section-label">Customer interface</p><h2>Put the balance and the price where the decision happens.</h2>
+          <p>The loyalty screen shows the balance, a “Load card” action, and the three most recent transactions. Older activity is one tap away. A customer loading the wallet chooses an amount and pays through Stripe’s mobile payment sheet. On a later visit, scanning a machine brings up its price and the two ways to pay.</p>
+          <div class="payment-options">
+            <div><b>Pay for this load</b><p>Choose the card option and Stripe handles the in-app payment for the displayed price.</p></div>
+            <div><b>Pay with Loyalty</b><p>Use the existing wallet balance. The app enables this option when there is enough credit to cover the full cycle.</p></div>
+          </div>
+          <p>I wanted that choice to be understandable with a basket on one hip. The customer sees the amount before committing, and the next time they open the app they can see their recent activity.</p>
+        </section>
+        <section id="availability">
+          <p class="section-label">Nayax integration</p><h2>Connect the customer’s phone to the right washer.</h2>
+          <p>I worked through Nayax’s Cortina Static QR integration for its VPOS Touch readers. A printed QR sticker has to identify a specific device even when two identical washers sit beside each other. The customer app extracts the identifier from the scan and asks a Supabase Edge Function to check that device’s availability.</p>
+          <p>An idle response opens checkout for that machine. If it is occupied, offline, or unrecognized, the customer gets an explanation before they reach the payment screen.</p>
+          <fieldset class="state-demo" data-state-demo hidden>
+            <legend>Try the availability check</legend>
+            <span class="field-label">Machine response</span>
+            <div class="state-buttons">
+              <label><input type="radio" name="machine" value="idle" checked><span>Idle</span></label>
+              <label><input type="radio" name="machine" value="in-use"><span>In use</span></label>
+              <label><input type="radio" name="machine" value="offline"><span>Offline</span></label>
+            </div>
+            <p class="state-result" aria-live="polite"><strong data-result-title>Checkout opens</strong><span data-result-copy>The customer can review the price for the machine they scanned.</span></p>
+            <small>Interactive illustration of the customer app’s logic</small>
+          </fieldset>
+        </section>
+        <section id="payment">
+          <p class="section-label">Stripe, wallet &amp; hardware</p><h2>Did the payment go through, and did the washer start?</h2>
+          <p>Stripe handles card payments. Supabase stores account balances and transaction records. The machine service talks to the Nayax-equipped device through backend functions. Whether someone pays for one load by card or spends loyalty credit, the app still needs a separate response from the machine before it can tell them it’s ready.</p>
+          <p>If payment succeeds and the start request fails, the customer needs to know whether they were charged before they try again. The app reports the failed start and keeps the payment in their history. They can select that transaction and send a refund request with an explanation of what happened.</p>
+        </section>
+        <section id="operator">
+          <p class="section-label">Laundromat operations</p><h2>“The washer took my money.”</h2>
+          <p>With a coin-operated washer, that call can mean sending someone to the laundromat to clear a jam, retrieve a coin, or hand the customer their money back. Even if another washer is sitting empty, the customer is waiting with a basket of laundry.</p>
+          <p>When I design the operator’s side, I picture taking that call myself. Can I get this person washing again while we’re on the phone?</p>
+          <ol class="recovery-steps">
+            <li><strong>Find an available washer.</strong> Check the Nayax reader’s status before asking the customer to move their load.</li>
+            <li><strong>Start the cycle remotely.</strong> If a suitable machine is idle, send it a start request and check its response before telling the customer it’s ready.</li>
+            <li><strong>Return the payment digitally.</strong> If a wash can’t go ahead, the customer can identify the charge in their history. The goal is for staff to resolve that refund without a cash handoff.</li>
+          </ol>
+          <p>A jammed coin slot still needs repair. Separating the repair from the customer’s payment problem could save a trip just to return money or start a replacement wash. The app already supports refund requests. I’m still validating the hardware response and completing the operator workflow.</p>
+        </section>
+        <section id="handoff">
+          <p class="section-label">Team leadership &amp; independent development</p><h2>What the team built and what I took on next.</h2>
+          <h3>The nine-month team phase</h3>
+          <p>I led a five-person team of college students through design and implementation. I helped them break the work into manageable pieces, review designs, and test what they built. Together we laid the foundation for the Flutter customer app and the React and TypeScript portal for staff to manage locations, employees, and maintenance.</p>
+          <h3>Finishing the product independently</h3>
+          <p>After the student team finished its work, I took responsibility for the remaining design and engineering decisions. I revised the customer interface, worked directly with Nayax on how the app identifies and starts a washer, and tied Stripe checkout to balances and transaction history in Supabase.</p>
+          <p>I’m finalizing how a purchase earns loyalty credit and what the customer and operator each see when a paid cycle fails to start. Those decisions shape whether a regular trusts the wallet enough to use it for their next load.</p>
+          <a class="inline-link" href="https://cleanstreamlaundry.com/">Visit Clean Stream Laundry Solutions ↗</a>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="closing"><div class="wrap"><a href="../../#systems">← Portfolio</a><a href="../gundex/">Other study <b>GUNDEX →</b></a></div></footer>
+</body>
+</html>

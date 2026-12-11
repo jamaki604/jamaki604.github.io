@@ -259,7 +259,6 @@ const motionSections = [
 ].filter((item) => item.element);
 const parallaxHeadings = [
   { section: document.querySelector('.systems-intro'), target: document.querySelector('.systems-intro h2'), amount: 90 },
-  { section: document.querySelector('.gundex-case'), target: document.querySelector('.gundex-case .case-heading h2'), amount: -130 },
   { section: document.querySelector('.cleanstream-case'), target: document.querySelector('.cleanstream-case .case-heading h2'), amount: 115 },
   { section: document.querySelector('.experiments'), target: document.querySelector('.section-heading-dark h2'), amount: -90 },
   { section: document.querySelector('.operator-log'), target: document.querySelector('.operator-heading h2'), amount: 85 }
