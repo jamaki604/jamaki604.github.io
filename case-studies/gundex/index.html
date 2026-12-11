@@ -14,15 +14,37 @@
   <meta property="og:image:alt" content="GUNDEX card detail screen showing Gundam artwork and collection controls">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#091b36">
-  <link rel="stylesheet" href="../../css/case-studies.css">
-  <script src="../../js/case-studies.js" defer></script>
+  <link rel="stylesheet" href="../../css/case-studies.css?v=abe1539bc5">
+  <link rel="stylesheet" href="/css/site-header.css?v=4ad9511a5a">
+  <link rel="stylesheet" href="../../css/site-footer.css?v=db9a1bd6d4">
+  <script src="/js/site-header.js?v=fbfce5ffb5" defer></script>
+  <script src="../../js/case-studies.js?v=2e8d9155a4" defer></script>
 </head>
-<body class="gx">
-  <a class="skip" href="#main">Skip to case study</a>
-  <header class="mast"><div class="wrap mast-inner">
-    <a class="signature" href="../../"><b>JK</b><span>Jacob King</span></a>
-    <nav aria-label="Case studies"><a href="./" aria-current="page">GUNDEX</a><a href="../clean-stream/">Clean Stream</a></nav>
-  </div></header>
+<body class="gx" id="top">
+  <a class="skip-link" href="#main">Skip to case study</a>
+  <header class="site-header" data-header>
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Jacob King, home"><span>JK</span><small>/26</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="/">Home</a>
+        <a href="/#systems">Systems</a>
+        <details class="study-picker">
+          <summary>Case studies</summary>
+          <div class="study-picker-links">
+            <a href="/case-studies/gundex/" aria-current="page">GUNDEX</a>
+            <a href="/case-studies/clean-stream/">Clean Stream</a>
+          </div>
+        </details>
+        <a href="/#experiments">Experiments</a>
+        <a href="/#operator-log">Operator log</a>
+        <a href="/#contact">Contact</a>
+        <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">Full motion</button>
+        <a class="nav-resume" href="/Software%20Engineer%20Resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+    <div class="page-progress" aria-hidden="true"><span data-progress></span></div>
+  </header>
   <main id="main">
     <section class="cover">
       <div class="wrap cover-grid">
@@ -138,6 +160,14 @@
       </article>
     </div>
   </main>
-  <footer class="closing"><div class="wrap"><a href="../../#systems">← Portfolio</a><a href="../clean-stream/">Next study <b>Clean Stream →</b></a></div></footer>
+  <footer class="site-footer">
+    <nav class="closing" aria-label="Continue exploring"><div class="wrap"><a href="/">← Home</a><a href="../clean-stream/">Next study <b>Clean Stream →</b></a></div></nav>
+    <div class="wrap footer-inner">
+      <p>© 2026 Jacob King</p>
+      <p>Software Engineer · Middletown, Indiana</p>
+      <nav class="footer-contact" aria-label="Contact Jacob"><a href="mailto:motokingjr@sbcglobal.net">Email</a><a href="https://www.linkedin.com/in/jacobmking/">LinkedIn</a><a href="https://github.com/jamaki604">GitHub</a></nav>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 </body>
 </html>

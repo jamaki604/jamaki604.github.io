@@ -34,7 +34,8 @@ for (const [index, link] of sectionLinks.entries()) {
 }
 
 function updateCurrentSection() {
-  const line = compact.matches ? 112 : Math.min(180, window.innerHeight * .24);
+  const anchorOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const line = anchorOffset + (compact.matches ? 112 : Math.min(180, window.innerHeight * .24));
   let index = 0;
   for (let i = 1; i < sections.length; i++) {
     if (sections[i].getBoundingClientRect().top > line) break;
