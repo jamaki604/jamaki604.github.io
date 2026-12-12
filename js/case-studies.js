@@ -45,7 +45,8 @@ function updateCurrentSection() {
   if (currentIndex === index) return;
   if (currentIndex >= 0) sectionLinks[currentIndex].removeAttribute("aria-current");
   sectionLinks[index].setAttribute("aria-current", "location");
-  toggle.querySelector("span").textContent = sectionLinks[index].textContent;
+  const currentLink = sectionLinks[index];
+  toggle.querySelector("span").textContent = currentLink.dataset.label || currentLink.textContent;
   currentIndex = index;
 }
 let scrollFrame = 0;
@@ -80,10 +81,13 @@ if (deckDemo) {
   deckDemo.hidden = false;
   const updateDeck = () => {
     const exact = deckDemo.querySelector("input:checked").value === "print";
-    deckDemo.querySelector("[data-deck-count]").textContent = exact ? "2 copies missing" : "1 copy missing";
+    const owned = exact ? 1 : 2;
+    const missing = 3 - owned;
+    deckDemo.querySelector("[data-deck-count]").textContent = exact
+      ? missing + " alternate prints to buy" : missing + " copy to buy";
     deckDemo.querySelector("[data-deck-math]").textContent = exact
-      ? "3 alternates needed − 1 alternate owned. The standard copy stays in the binder."
-      : "3 needed − 2 owned across both prints.";
+      ? "Only your alternate print counts. The standard copy stays in your collection."
+      : "Both prints count toward your deck.";
   };
   deckDemo.addEventListener("change", updateDeck);
   updateDeck();
