@@ -194,6 +194,44 @@ if (canvas) {
   }
 }
 
+const photoDemo = document.querySelector('.photo-demo');
+if (photoDemo) {
+  const controls = photoDemo.querySelector('.photo-switch');
+  const strip = photoDemo.querySelector('.photo-strip');
+  const caption = photoDemo.querySelector('figcaption span');
+  const photos = [...strip.children];
+
+  function setLayout(layout, animate) {
+    if (layout === strip.dataset.layout) return;
+    const before = animate && !motionReduced ? photos.map(photo => photo.getBoundingClientRect()) : null;
+    strip.dataset.layout = layout;
+    for (const button of controls.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.layout === layout));
+    }
+    caption.textContent = layout === 'phone'
+      ? 'Mount Fuji gets its own row.'
+      : 'All three photos share one row.';
+
+    if (!before) return;
+    photos.forEach((photo, index) => {
+      photo.getAnimations().forEach(animation => animation.cancel());
+      const from = before[index];
+      const to = photo.getBoundingClientRect();
+      if (!from.width || !to.width) return;
+      photo.animate([
+        { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})` },
+        { transform: 'none' }
+      ], { duration: 530, easing: 'cubic-bezier(.2,.76,.18,1)' });
+    });
+  }
+
+  controls.hidden = false;
+  setLayout(matchMedia('(max-width: 560px)').matches ? 'phone' : 'wide', false);
+  for (const button of controls.children) {
+    button.addEventListener('click', () => setLayout(button.dataset.layout, true));
+  }
+}
+
 const motionDot = document.querySelector('[data-motion-dot]');
 const motionLabel = document.querySelector('[data-motion-label]');
 const siteHeader = document.querySelector('[data-header]');
@@ -202,6 +240,7 @@ const motionSections = [
   { element: document.querySelector('.systems-intro'), label: 'SELECTED SYSTEMS' },
   { element: document.querySelector('.gundex-case'), label: 'GUNDEX / LIVE', headerTheme: 'gx' },
   { element: document.querySelector('.cleanstream-case'), label: 'CLEAN STREAM / BUILD', headerTheme: 'cs' },
+  { element: document.querySelector('.photo-project'), label: 'PHOTOGRAPHY / LIVE' },
   { element: document.querySelector('.experiments'), label: 'ENGINEERING EXPERIMENTS' },
   { element: document.querySelector('.operator-log'), label: 'OPERATOR LOG' },
   { element: document.querySelector('.engineering-method'), label: 'ENGINEERING METHOD' },

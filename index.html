@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://jacobmking.dev/assets/og-portfolio.png">
   <link rel="icon" href="/assets/og-portfolio.png" type="image/png">
   <title>Jacob King | Software Engineer — Beyond the Demo</title>
-  <link rel="stylesheet" href="/css/portfolio.css?v=74c3370e18">
+  <link rel="stylesheet" href="/css/portfolio.css?v=3387d0c1b7">
   <link rel="stylesheet" href="/css/site-header.css?v=4ad9511a5a">
   <link rel="stylesheet" href="/css/site-footer.css?v=db9a1bd6d4">
   <script src="/js/site-header.js?v=fbfce5ffb5" defer></script>
@@ -209,6 +209,38 @@
       </div>
     </section>
 
+    <section class="photo-project" id="photography" aria-labelledby="photo-title">
+      <div class="shell photo-project-inner">
+        <div class="photo-intro reveal">
+          <p class="case-number">SYSTEM 03 / LIVE</p>
+          <h2 id="photo-title">Jacob King<br>Photography<br><span>&amp; Cinema</span></h2>
+          <p>I built a gallery for 169 of my photographs. I wanted visitors on a phone to see each shot in full, in the same order I chose for the series.</p>
+          <p>Filling one row at a time can leave a single vertical shot stranded at the end. I used dynamic programming in JavaScript to compare row breaks across each series using the aspect ratios of the photos.</p>
+          <a class="photo-visit" href="https://jacobmking.com/" target="_blank" rel="noopener">Visit the photography site <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="photo-demo reveal">
+          <div class="photo-demo-bar">
+            <span>Japan / 03 frames</span>
+            <div class="photo-switch" role="group" aria-label="Gallery layout" hidden>
+              <button type="button" aria-pressed="true" data-layout="wide">Wide</button>
+              <button type="button" aria-pressed="false" data-layout="phone">Phone</button>
+            </div>
+          </div>
+          <div class="photo-stage">
+            <div class="photo-strip">
+              <img src="https://jacobmking.com/photos/J01.webp" alt="Sunlight on the path through orange torii gates" width="1280" height="1920" loading="lazy" decoding="async">
+              <img src="https://jacobmking.com/photos/J86.webp" alt="A three-story pagoda framed by trees" width="1280" height="1920" loading="lazy" decoding="async">
+              <img src="https://jacobmking.com/photos/J13.jpg" alt="Mount Fuji above a neighborhood canal" width="1580" height="1053" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span aria-live="polite">All three photos share one row.</span>
+            <a href="https://jacobmking.com/places/" target="_blank" rel="noopener">Full gallery <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="experiments" id="experiments">
       <div class="shell">
         <div class="section-heading-dark reveal"><p class="section-index">03 / ENGINEERING EXPERIMENTS</p><h2>Different constraints.<br>Same instinct to build.</h2></div>
@@ -256,6 +288,6 @@
   </main>
 
   <footer class="site-footer"><div class="shell footer-inner"><p>© 2026 Jacob King</p><p>Software Engineer · Middletown, Indiana</p><a href="#top">Back to signal ↑</a></div></footer>
-  <script src="/js/portfolio.js?v=ebb73b7714" defer></script>
+  <script src="/js/portfolio.js?v=df3fc78097" defer></script>
 </body>
 </html>
